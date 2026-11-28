@@ -1,0 +1,336 @@
+/* ==========================================================
+   CleanLife - Estilos
+   ========================================================== */
+
+/* ---------- 1. COLORES (cambia solo el que necesites) ---------- */
+:root{
+ --azul:#4f6f6b;
+--azul2:#8aa39f;
+--menta:#c9a96a;          /* acento: un terracota un poco más suave */
+--banner:#5a7a75;
+--logo:#4f6f6b;
+--enlace-activo:#4f6f6b;
+
+  /* Colores independientes (cada uno controla solo una parte) */
+  --banner:#1f5f5b;         /* cuadro grande del inicio */
+  --barra:#f1efe8;          /* fondo de la barra superior */
+  --logo:#1f2a2e;           /* nombre de la empresa */
+  --enlaces:#5d6b69	;        /* Inicio, Productos, Contacto */
+  --enlace-activo:#4f6f6b;  /* página actual */
+}
+
+/* ---------- 2. BASE ---------- */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--texto);
+  background:var(--fondo);
+  line-height:1.55;
+}
+a{color:var(--azul)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- 3. BARRA SUPERIOR ---------- */
+.top{
+  background:var(--barra);
+  border-bottom:1px solid var(--borde);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{
+  font-weight:800;
+  font-size:1.3rem;
+  text-decoration:none;
+  color:var(--logo);
+  cursor:pointer;
+}
+nav a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--enlaces);
+  font-weight:600;
+  padding:6px 0;
+  cursor:pointer;
+}
+nav a:hover,
+nav a.activo{
+  color:var(--enlace-activo);
+  border-bottom:2px solid var(--enlace-activo);
+}
+
+/* ---------- 4. BANNER DEL INICIO ---------- */
+.hero{
+  background:var(--banner);
+  color:#fff;
+  padding:40px 0;                /* altura del banner */
+}
+.hero h1{
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  line-height:1.15;
+  margin:0 0 14px;
+  max-width:700px;
+}
+.hero h1 span{color:inherit}     /* todo el título del mismo color */
+.hero p{font-size:1rem;max-width:560px;opacity:.95}
+.acciones{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- 5. BOTONES ---------- */
+.btn{
+  display:inline-block;
+  background:var(--menta);
+  color:#fff;
+  border:0;
+  padding:12px 24px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:1rem;
+  font-family:inherit;
+  text-decoration:none;
+  cursor:pointer;
+}
+.btn:hover{filter:brightness(.93)}
+.btn.sec{background:transparent;border:2px solid #fff;color:#fff}
+.btn.peq{padding:8px 16px;font-size:.9rem}
+button:disabled{opacity:.6;cursor:wait}
+
+/* ---------- 6. SECCIONES Y BENEFICIOS ---------- */
+.seccion{padding-top:44px;padding-bottom:12px}
+.seccion h2{margin:0 0 18px}
+.t{margin:0 0 8px}
+.estrecho{max-width:620px}
+.beneficios{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+}
+.beneficios div{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:14px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+}
+.beneficios span{color:var(--gris);font-size:.92rem}
+
+/* ---------- 7. CATEGORÍAS Y BUSCADOR ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{
+  padding:8px 16px;
+  border-radius:99px;
+  background:#fff;
+  border:1px solid var(--borde);
+  text-decoration:none;
+  color:var(--texto);
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+.chip:hover,
+.chip.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.buscar{display:block;margin:12px 0 18px}
+
+/* ---------- 8. TARJETAS DE PRODUCTO ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:18px;
+  margin-bottom:30px;
+}
+.card{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:16px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:.15s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,110,153,.12)}
+.card h3{margin:4px 0}
+.card p{color:var(--gris);font-size:.93rem;flex:1;margin:0 0 10px}
+.tag{
+  font-size:.75rem;
+  color:var(--menta);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.precio{font-size:1.35rem;font-weight:800;color:var(--azul);margin-bottom:10px}
+
+/* Foto del producto (llega hasta los bordes de la tarjeta) */
+.foto{
+  aspect-ratio:4/3;
+  margin:-18px -18px 12px;
+  background:#fff;
+  border-bottom:1px solid var(--borde);
+  overflow:hidden;
+}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.card:hover .foto img{transform:scale(1.05)}
+
+/* Versión anterior con emoji (si todavía la usas) */
+.icono{
+  font-size:2.4rem;
+  background:#e8f6fa;
+  width:68px;
+  height:68px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  margin-bottom:10px;
+}
+
+/* ---------- 9. FORMULARIOS ---------- */
+input,textarea,select{
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--borde);
+  border-radius:10px;
+  font:inherit;
+  background:#fff;
+}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--menta);border-color:transparent}
+.form{display:flex;flex-direction:column;gap:14px;margin:18px 0}
+.form label{display:flex;flex-direction:column;gap:5px;font-weight:600}
+.form.fila{flex-direction:row;flex-wrap:wrap;align-items:center}
+.form.fila input,
+.form.fila select{flex:1 1 150px;width:auto}
+.ok,.err{padding:12px 16px;border-radius:10px;margin:14px 0;font-weight:600}
+.ok{background:#dcf7ee;color:#0a6b52}
+.err{background:#fde4e4;color:#a02020}
+
+/* ---------- 10. PANEL DE ADMINISTRACIÓN ---------- */
+.barra{display:flex;justify-content:space-between;align-items:center}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--borde)}
+th{background:#eaf4f8;font-size:.85rem}
+.link{
+  background:none;
+  border:0;
+  color:#c0392b;
+  cursor:pointer;
+  font:inherit;
+  text-decoration:underline;
+  padding:0;
+}
+.msg{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:10px;
+}
+.msg small{color:var(--gris);margin-left:8px}
+.msg p{margin:6px 0}
+
+/* Subida de fotos en el panel */
+.archivo{
+  flex:1 1 220px;
+  border:1px dashed var(--borde);
+  border-radius:10px;
+  padding:8px 12px;
+  background:#fff;
+  font-weight:600;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.archivo input{border:0;padding:0}
+.vista{height:56px;border-radius:8px;border:1px solid var(--borde)}
+.mini{
+  width:40px;
+  height:30px;
+  object-fit:cover;
+  border-radius:6px;
+  vertical-align:middle;
+  margin-right:8px;
+  border:1px solid var(--borde);
+}
+
+/* ---------- 11. PIE DE PÁGINA ---------- */
+footer{background:#0c2b38;color:#cfe3ea;margin-top:60px;padding:36px 0 14px}
+footer a{color:#8fe3cf;cursor:pointer}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.copy{text-align:center;font-size:.85rem;opacity:.7;margin-top:24px}
+
+/* ---------- 12. CELULAR ---------- */
+@media(max-width:600px){
+  nav a{margin-left:12px;font-size:.92rem}
+  .hero{padding:28px 0}
+}
+/* Banner: contenido centrado */
+.hero{text-align:center}
+.hero h1,
+.hero p{margin-left:auto;margin-right:auto}
+.hero .acciones{justify-content:center}
+
+/* Botones y etiquetas con acento claro */
+.btn{color:#1f2a2e}
+.tag{color:var(--azul)}
+
+.beneficios div{border-color:#d5ddd8;box-shadow:0 2px 10px rgba(31,95,91,.12)}
+.chip{border-color:#d5ddd8;box-shadow:0 2px 8px rgba(31,95,91,.10)}
+
+/* Campos de formulario más visibles */
+input,textarea,select{border:1px solid #b9c6c0;background:#fff}
+input::placeholder,textarea::placeholder{color:#8b9a95}
+
+.foto.vacia{background:#eef1ec}
+
+/* ---- Servicios de limpieza ---- */
+.servicios-cta{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.servicios-cta h2{margin:0 0 6px}
+.servicios-cta p{margin:0;color:var(--gris);max-width:560px}
+.servicios-cta .acciones{margin-top:0}
+.btn.sec.oscuro{color:var(--azul);border-color:var(--azul)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+.etq{background:#e8eeea;border:1px solid #d3dcd6;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}
+#form-solicitud{margin-top:30px}
+.grupo{display:flex;flex-direction:column;gap:8px}
+.form label.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
+input[type=checkbox]{width:auto;margin-top:4px}
+.badge{display:inline-block;background:var(--menta);color:#1f2a2e;border-radius:99px;font-size:.72rem;font-weight:700;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.reg{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.reg p{margin:4px 0}
+.reg .cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.reg select{width:auto}
+.reg label{display:flex;align-items:center;gap:8px;font-weight:600}
+
+/* Invitación a servicios: banda de color */
+.servicios-cta{background:var(--banner);color:#fff;border:0}
+.servicios-cta p{color:#fff;opacity:.95}
+.servicios-cta .btn.sec.oscuro{color:#fff;border-color:#fff}
+
+.servicios-cta{
+  background:var(--banner);
+  color:#fff;
+  border:0;
+  border-radius:0;
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  padding: 20px;px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+}
+.servicios-cta p{color:#fff;opacity:.95}
+.servicios-cta .acciones{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.servicios-cta .btn.sec.oscuro{color:#fff;border-color:#fff}
+.seccion:has(> .servicios-cta){padding-bottom:0}
+body{overflow-x:hidden}
+
+.mas{position:relative;display:inline-block}
+.mas-btn{background:none;border:0;cursor:pointer;font-size:1.5rem;line-height:1;padding:2px 10px;color:var(--enlaces)}
+.mas-btn:hover,.mas-btn.activo{color:var(--enlace-activo)}
+.mas-menu{position:absolute;right:0;top:100%;margin-top:8px;min-width:230px;background:#fff;border:1px solid #d9e2e0;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px;display:flex;flex-direction:column;z-index:50}
+.mas-menu a{color:#1b2b2a;padding:10px 14px;border-radius:8px;display:block;white-space:nowrap}
+.mas-menu a:hover{background:#eaf1f0}
+.mas-menu a.activo{font-weight:700}
