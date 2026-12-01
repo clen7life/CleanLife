@@ -41,7 +41,7 @@ SMTP_PASS = os.environ.get("SMTP_PASS", "")            # en Gmail: "contraseña 
 SMTP_FROM = os.environ.get("SMTP_FROM", SMTP_USER)
 EMPRESA = "CleanLife"
 
-CATEGORIAS = ["Hogar", "Cocina", "Baños", "Lavandería"]
+CATEGORIAS = ["Hogar", "Cocina", "Baños"]
 
 # ---- Servicios de limpieza (personas) ----
 SERVICIOS = ["Limpieza general del hogar", "Limpieza profunda", "Limpieza de oficinas y locales",
