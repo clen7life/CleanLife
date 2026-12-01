@@ -330,7 +330,7 @@ const app = createApp({
     <template v-if="vista === 'inicio'">
       <section class="hero"><div class="wrap">
         <h1>Todo para un espacio <span>limpio y seguro</span></h1>
-        <p><h2>Atendemos hogares, departamentos, oficinas, empresas y almacenes con equipos capacitados, productos profesionales y horarios que se adaptan a su operación. También vendemos los mismos productos que usamos.</h2></p>
+        <p>Atendemos hogares, departamentos, oficinas, empresas y almacenes con equipos capacitados, productos profesionales y horarios que se adaptan a su operación. También vendemos los mismos productos que usamos.</p>
         <div class="acciones">
           <button class="btn" @click="ir('productos')">Ver catálogo</button>
           <button class="btn sec" @click="ir('contacto')">Pedir cotización</button>
